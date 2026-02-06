@@ -1,0 +1,1005 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-green: #25D366;
+    --dark-green: #1a9d4d;
+    --dark-bg: #0a0e27;
+    --card-bg: #1a1f3a;
+    --text-primary: #ffffff;
+    --text-secondary: #b0b8d4;
+    --border-color: #2a3f5f;
+    --success-color: #10b981;
+    --error-color: #ef4444;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, var(--dark-bg) 0%, #0f1535 100%);
+    color: var(--text-primary);
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+}
+
+/* Steps */
+.step {
+    width: 100%;
+    max-width: 500px;
+    opacity: 0;
+    transform: translateX(100px);
+    pointer-events: none;
+    transition: var(--transition);
+    position: absolute;
+}
+
+.step.active {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+    position: relative;
+}
+
+.step.prev {
+    transform: translateX(-100px);
+}
+
+/* Welcome Screen */
+.welcome-content {
+    text-align: center;
+    animation: slideInUp 0.6s ease-out;
+    position: relative;
+    z-index: 2;
+}
+
+.step-1 {
+    background-image: 
+        linear-gradient(45deg, rgba(37, 211, 102, 0.1) 0%, rgba(26, 188, 156, 0.1) 50%, rgba(16, 185, 129, 0.1) 100%),
+        url('https://images.unsplash.com/photo-1557804506-669a67965ba0?w=1200&h=800&fit=crop&crop=center');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.step-1 .container {
+    padding-bottom: 0;
+}
+
+.step-1 .container {
+    padding-bottom: 0;
+}
+
+.step-1::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(37, 211, 102, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(26, 188, 156, 0.2) 0%, transparent 50%),
+        linear-gradient(135deg, rgba(10, 14, 39, 0.9) 0%, rgba(15, 21, 53, 0.8) 100%);
+    z-index: 1;
+    animation: backgroundPulse 8s ease-in-out infinite;
+}
+
+.step-1::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: 
+        repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 2px,
+            rgba(37, 211, 102, 0.03) 2px,
+            rgba(37, 211, 102, 0.03) 4px
+        );
+    z-index: 1;
+    animation: backgroundMove 20s linear infinite;
+}
+
+.logo-wrapper {
+    margin-bottom: 40px;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 32px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary-green) 0%, #1abc9c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.logo i {
+    font-size: 40px;
+}
+
+.whatsapp-logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.welcome-content h1 {
+    font-size: 42px;
+    margin-bottom: 12px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.welcome-content .subtitle {
+    font-size: 18px;
+    color: var(--text-secondary);
+    margin-bottom: 40px;
+}
+
+.disclaimer {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 40px;
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.disclaimer i {
+    color: var(--success-color);
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.disclaimer p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+/* WhatsApp Info Section */
+.whatsapp-info {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(37, 211, 102, 0.1);
+    border: 1px solid rgba(37, 211, 102, 0.2);
+    border-radius: 8px;
+    padding: 12px 16px;
+    transition: var(--transition);
+}
+
+.info-item:hover {
+    background: rgba(37, 211, 102, 0.15);
+    border-color: rgba(37, 211, 102, 0.4);
+}
+
+.info-item i {
+    color: var(--primary-green);
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.info-item span {
+    font-size: 13px;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+/* WhatsApp Footer */
+.whatsapp-footer {
+    margin-top: 30px;
+    text-align: center;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.whatsapp-footer p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 15px;
+}
+
+.whatsapp-features {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+}
+
+.whatsapp-features span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-primary);
+}
+
+.whatsapp-features i {
+    color: var(--primary-green);
+    font-size: 10px;
+}
+
+/* Form Wrapper */
+.form-wrapper {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 40px;
+    backdrop-filter: blur(10px);
+    animation: slideInUp 0.6s ease-out;
+}
+
+.step-header {
+    margin-bottom: 30px;
+}
+
+.step-header h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.step-number {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+/* Progress Bar */
+.progress-bar {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+.progress-bar.large {
+    height: 8px;
+    margin-bottom: 15px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-green) 0%, #1abc9c 100%);
+    border-radius: 10px;
+    transition: width 0.5s ease-out;
+}
+
+/* Form Groups */
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    color: var(--text-primary);
+    font-size: 16px;
+    transition: var(--transition);
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-green);
+    background: rgba(37, 211, 102, 0.05);
+    box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.1);
+}
+
+.form-group input::placeholder {
+    color: var(--text-secondary);
+}
+
+.form-group select {
+    width: 100%;
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    color: var(--text-primary);
+    font-size: 16px;
+    transition: var(--transition);
+}
+
+.form-group select option {
+    background: var(--card-bg);
+    color: var(--text-primary);
+    padding: 10px;
+}
+
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary-green);
+    background: rgba(37, 211, 102, 0.1);
+    box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.1);
+}
+
+/* Image Grid for Verification */
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.image-item {
+    aspect-ratio: 1;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+    padding: 4px;
+    overflow: hidden;
+}
+
+.image-item:hover {
+    border-color: var(--primary-green);
+    background: rgba(37, 211, 102, 0.1);
+}
+
+.image-item.selected {
+    border-color: var(--primary-green);
+    background: rgba(37, 211, 102, 0.2);
+    box-shadow: 0 0 0 2px rgba(37, 211, 102, 0.3);
+}
+
+.image-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.image-item i {
+    font-size: 20px;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+.image-item.selected i {
+    color: var(--primary-green);
+}
+
+.image-item span {
+    font-size: 24px;
+}
+
+.verification-message {
+    background: rgba(37, 211, 102, 0.1);
+    border: 1px solid rgba(37, 211, 102, 0.3);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.verification-message i {
+    font-size: 28px;
+    color: var(--primary-green);
+}
+
+.verification-message p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.error-msg {
+    display: block;
+    font-size: 12px;
+    color: var(--error-color);
+    margin-top: 6px;
+    min-height: 18px;
+}
+
+/* Code Message */
+.code-message {
+    background: rgba(37, 211, 102, 0.1);
+    border: 1px solid rgba(37, 211, 102, 0.3);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.code-message i {
+    font-size: 28px;
+    color: var(--primary-green);
+}
+
+.code-message p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* Buttons */
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--primary-green);
+}
+
+.btn-lg {
+    padding: 16px 32px;
+    font-size: 18px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.form-actions .btn {
+    flex: 1;
+}
+
+/* Reward Process */
+.reward-process {
+    margin-bottom: 30px;
+}
+
+.process-item {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    transition: var(--transition);
+}
+
+.process-item.completed {
+    background: rgba(16, 185, 129, 0.1);
+    border-color: rgba(16, 185, 129, 0.3);
+}
+
+.process-item.active {
+    background: rgba(37, 211, 102, 0.1);
+    border-color: var(--primary-green);
+    animation: pulse 2s infinite;
+}
+
+.process-icon {
+    font-size: 24px;
+    color: var(--text-secondary);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+}
+
+.process-item.completed .process-icon {
+    color: var(--success-color);
+}
+
+.process-item.active .process-icon {
+    color: var(--primary-green);
+    animation: spin 2s linear infinite;
+}
+
+.process-text h3 {
+    font-size: 16px;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+.process-text p {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.process-progress {
+    margin-top: 30px;
+}
+
+.progress-text {
+    text-align: center;
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary-green);
+}
+
+/* Completion */
+.completion-wrapper {
+    text-align: center;
+    animation: slideInUp 0.6s ease-out;
+}
+
+.success-animation {
+    margin-bottom: 30px;
+}
+
+.checkmark {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    color: white;
+    animation: scaleIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.completion-wrapper h1 {
+    font-size: 36px;
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.completion-message {
+    font-size: 18px;
+    color: var(--text-secondary);
+    margin-bottom: 40px;
+}
+
+.reward-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 40px;
+}
+
+.summary-item {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    transition: var(--transition);
+}
+
+.summary-item:hover {
+    border-color: var(--primary-green);
+    background: rgba(37, 211, 102, 0.05);
+}
+
+.summary-item i {
+    font-size: 24px;
+    color: var(--primary-green);
+}
+
+.summary-item span {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.completion-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.completion-actions .btn {
+    width: 100%;
+    justify-content: center;
+}
+
+/* Animations */
+@keyframes backgroundPulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+@keyframes backgroundMove {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+@keyframes confetti-fall {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    pointer-events: none;
+    animation: confetti-fall 3s ease-in forwards;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .container {
+        padding: 10px;
+    }
+
+    .form-wrapper {
+        padding: 20px;
+        border-radius: 12px;
+        margin: 0;
+    }
+
+    .step {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .step-header h2 {
+        font-size: 22px;
+    }
+
+    .welcome-content h1 {
+        font-size: 28px;
+        line-height: 1.2;
+    }
+
+    .welcome-content .subtitle {
+        font-size: 16px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .logo i, .whatsapp-logo {
+        width: 32px;
+        height: 32px;
+        font-size: 32px;
+    }
+
+    .btn {
+        padding: 14px 20px;
+        font-size: 16px;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .btn-lg {
+        padding: 16px 24px;
+        font-size: 18px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .form-actions .btn {
+        width: 100%;
+    }
+
+    .form-group input,
+    .form-group select {
+        padding: 16px;
+        font-size: 16px;
+        border-radius: 8px;
+    }
+
+    .image-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .image-item {
+        padding: 2px;
+        border-radius: 6px;
+    }
+
+    .reward-summary {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .summary-item {
+        padding: 16px;
+    }
+
+    .completion-actions {
+        flex-direction: column;
+    }
+
+    .disclaimer {
+        font-size: 13px;
+        padding: 16px;
+        margin-bottom: 30px;
+    }
+
+    .process-item {
+        padding: 12px;
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+    }
+
+    .process-text h3 {
+        font-size: 14px;
+    }
+
+    .process-text p {
+        font-size: 12px;
+    }
+
+    .step-1 {
+        background-attachment: scroll;
+    }
+
+    .verification-message {
+        padding: 16px;
+        font-size: 13px;
+    }
+
+    .code-message {
+        padding: 16px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 8px;
+    }
+
+    .form-wrapper {
+        padding: 16px;
+        border-radius: 8px;
+    }
+
+    .step-header {
+        margin-bottom: 20px;
+    }
+
+    .step-header h2 {
+        font-size: 20px;
+    }
+
+    .welcome-content h1 {
+        font-size: 24px;
+        margin-bottom: 8px;
+    }
+
+    .welcome-content .subtitle {
+        font-size: 14px;
+        margin-bottom: 30px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .whatsapp-logo {
+        width: 28px;
+        height: 28px;
+    }
+
+    .completion-wrapper h1 {
+        font-size: 24px;
+    }
+
+    .completion-message {
+        font-size: 16px;
+        margin-bottom: 30px;
+    }
+
+    .reward-summary {
+        gap: 10px;
+    }
+
+    .summary-item {
+        padding: 12px;
+    }
+
+    .summary-item i {
+        font-size: 18px;
+    }
+
+    .summary-item span {
+        font-size: 11px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        font-size: 14px;
+        margin-bottom: 6px;
+    }
+
+    .progress-bar {
+        height: 4px;
+        margin-bottom: 20px;
+    }
+
+    .checkmark {
+        width: 60px;
+        height: 60px;
+        font-size: 30px;
+        margin-bottom: 15px;
+    }
+
+    .disclaimer {
+        font-size: 12px;
+        padding: 12px;
+        margin-bottom: 25px;
+    }
+
+    .disclaimer i {
+        font-size: 16px;
+    }
+
+    .verification-message,
+    .code-message {
+        padding: 12px;
+        margin-bottom: 20px;
+    }
+
+    .verification-message i,
+    .code-message i {
+        font-size: 24px;
+    }
+
+    .image-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+    }
+
+    .process-item {
+        padding: 10px;
+        margin-bottom: 15px;
+    }
+
+    .process-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 18px;
+    }
+
+    .step-1::after {
+        display: none;
+    }
+}

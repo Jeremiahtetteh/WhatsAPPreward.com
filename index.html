@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsAPPrewards - Educational Demo</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Step 1: Welcome Screen -->
+        <div class="step step-1 active">
+            <div class="welcome-content">
+                <div class="logo-wrapper">
+                    <div class="logo">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" class="whatsapp-logo">
+                        <span>WhatsAPPrewards</span>
+                    </div>
+                </div>
+                <h1>Unlock Your Rewards</h1>
+                <p class="subtitle">Get exclusive benefits and rewards</p>
+                
+                <div class="disclaimer">
+                    <i class="fas fa-info-circle"></i>
+                    <p>This is a WhatsApp rewards offer for all WhatsApp users. Try your luck and see what reward you can win today!</p>
+                </div>
+
+                <div class="whatsapp-info">
+                    <div class="info-item">
+                        <i class="fas fa-users"></i>
+                        <span>2+ Billion WhatsApp Users Worldwide</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-gift"></i>
+                        <span>Exclusive Rewards for Active Users</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Limited Time Offer - Act Now!</span>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-lg" onclick="nextStep()">
+                    Start <i class="fas fa-arrow-right"></i>
+                </button>
+
+                <div class="whatsapp-footer">
+                    <p>Join millions of WhatsApp users who have already claimed their rewards!</p>
+                    <div class="whatsapp-features">
+                        <span><i class="fas fa-check"></i> Instant messaging rewards</span>
+                        <span><i class="fas fa-check"></i> Voice call bonuses</span>
+                        <span><i class="fas fa-check"></i> Status update prizes</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2: User Details -->
+        <div class="step step-2">
+            <div class="form-wrapper">
+                <div class="step-header">
+                    <h2>Your Details</h2>
+                    <p class="step-number">Step 1 of 4</p>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 25%"></div>
+                </div>
+
+                <form id="userForm" onsubmit="handleUserDetails(event)">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input 
+                            type="text" 
+                            id="fullName" 
+                            placeholder="Enter your full name"
+                            required
+                            minlength="2"
+                        >
+                        <span class="error-msg" id="nameError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input 
+                            type="tel" 
+                            id="phone" 
+                            placeholder="+233 1234567890"
+                            required
+                            pattern="[0-9+\-\s\(\)]+"
+                        >
+                        <span class="error-msg" id="phoneError"></span>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="prevStep()">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            Next <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Step 3: Code Entry -->
+        <div class="step step-3">
+            <div class="form-wrapper">
+                <div class="step-header">
+                    <h2>Verify Your Code</h2>
+                    <p class="step-number">Step 2 of 4</p>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 50%"></div>
+                </div>
+
+                <div class="code-message">
+                    <i class="fas fa-envelope"></i>
+                    <p>Enter the verification code sent to your phone number</p>
+                </div>
+
+                <form id="codeForm" onsubmit="handleCodeEntry(event)">
+                    <div class="form-group">
+                        <label for="verificationCode">Verification Code</label>
+                        <input 
+                            type="text" 
+                            id="verificationCode" 
+                            placeholder="Enter 6-digit code"
+                            required
+                            maxlength="10"
+                        >
+                        <span class="error-msg" id="codeError"></span>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="prevStep()">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            Verify <i class="fas fa-check"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Step 4: Reward Process -->
+        <div class="step step-4">
+            <div class="form-wrapper">
+                <div class="step-header">
+                    <h2>Processing Your Rewards</h2>
+                    <p class="step-number">Step 3 of 5</p>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 75%"></div>
+                </div>
+
+                <div class="reward-process">
+                    <div class="process-item" id="processItem1">
+                        <div class="process-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="process-text">
+                            <h3>Account Verified</h3>
+                            <p>Your account has been verified successfully</p>
+                        </div>
+                    </div>
+
+                    <div class="process-item" id="processItem2">
+                        <div class="process-icon">
+                            <i class="fas fa-hourglass-half"></i>
+                        </div>
+                        <div class="process-text">
+                            <h3>Rewards Activated</h3>
+                            <p>Your rewards are being activated</p>
+                        </div>
+                    </div>
+
+                    <div class="process-item" id="processItem3">
+                        <div class="process-icon">
+                            <i class="fas fa-hourglass-half"></i>
+                        </div>
+                        <div class="process-text">
+                            <h3>Eligibility Check</h3>
+                            <p>Checking your eligibility for rewards</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="process-progress">
+                    <div class="progress-text">
+                        <span id="progressPercent">0%</span>
+                    </div>
+                    <div class="progress-bar large">
+                        <div class="progress-fill" id="processProgressBar" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep()">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                    <button type="button" class="btn btn-primary" id="processBtn" onclick="startRewardProcess()">
+                        Start Process <i class="fas fa-play"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 5: Robot Verification -->
+        <div class="step step-5">
+            <div class="form-wrapper">
+                <div class="step-header">
+                    <h2>Verify You're Not a Robot</h2>
+                    <p class="step-number">Step 4 of 5</p>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 80%"></div>
+                </div>
+
+                <div class="verification-message">
+                    <i class="fas fa-shield-alt"></i>
+                    <p>Please complete these verification challenges</p>
+                </div>
+
+                <form id="verificationForm" onsubmit="handleVerification(event)">
+                    <div class="form-group">
+                        <label>What is 7 + 4?</label>
+                        <input type="number" id="mathQuestion" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>What is the second alphabet?</label>
+                        <select id="countryQuestion" required>
+                            <option value="">Choose an option</option>
+                            <option value="a">A</option>
+                            <option value="b">B</option>
+                            <option value="c">C</option>
+                            <option value="d">D</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>How many days are in a week?</label>
+                        <input type="number" id="daysQuestion" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Select all images with cars:</label>
+                        <div class="image-grid">
+                            <div class="image-item" data-type="car" onclick="toggleImageSelection(this)">
+                                <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=150&h=150&fit=crop" alt="Car">
+                            </div>
+                            <div class="image-item" data-type="tree" onclick="toggleImageSelection(this)">
+                                <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=150&h=150&fit=crop" alt="Tree">
+                            </div>
+                            <div class="image-item" data-type="car" onclick="toggleImageSelection(this)">
+                                <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=150&h=150&fit=crop" alt="Truck">
+                            </div>
+                            <div class="image-item" data-type="house" onclick="toggleImageSelection(this)">
+                                <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=150&h=150&fit=crop" alt="House">
+                            </div>
+                            <div class="image-item" data-type="car" onclick="toggleImageSelection(this)">
+                                <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=150&h=150&fit=crop" alt="Taxi">
+                            </div>
+                            <div class="image-item" data-type="plane" onclick="toggleImageSelection(this)">
+                                <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=150&h=150&fit=crop" alt="Airplane">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="prevStep()">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            Verify <i class="fas fa-check"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Step 6: Completion -->
+        <div class="step step-6">
+            <div class="completion-wrapper">
+                <div class="success-animation">
+                    <div class="checkmark">
+                        <i class="fas fa-check"></i>
+                    </div>
+                </div>
+
+                <h1>Rewards Activated!</h1>
+                <p class="completion-message">Your rewards are being processed</p>
+
+                <div class="reward-summary">
+                    <div class="summary-item">
+                        <i class="fas fa-gift"></i>
+                        <span>Rewards Unlocked</span>
+                    </div>
+                    <div class="summary-item">
+                        <i class="fas fa-star"></i>
+                        <span>Premium Status</span>
+                    </div>
+                    <div class="summary-item">
+                        <i class="fas fa-bolt"></i>
+                        <span>Instant Access</span>
+                    </div>
+                </div>
+
+                <div class="completion-actions">
+                    <button class="btn btn-primary btn-lg" onclick="resetForm()">
+                        Start Over <i class="fas fa-redo"></i>
+                    </button>
+                    <a href="admin.html" class="btn btn-secondary btn-lg">
+                        Admin Panel <i class="fas fa-cog"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Confetti Container -->
+        <div id="confetti-container"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
